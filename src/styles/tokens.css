@@ -1,0 +1,156 @@
+
+:root {
+  /* ========================================
+     BRAND COLORS
+  ======================================== */
+
+  --color-obsidian: #111311;
+  --color-ivory: #f2f0e9;
+  --color-electric-lime: #c5f36a;
+  --color-lime: var(--color-electric-lime);
+  --color-charcoal: #292d29;
+  --color-muted-stone: #a7a89f;
+  --color-warm-gray: #d9d6cc;
+
+  /* ========================================
+     SEMANTIC COLORS
+  ======================================== */
+
+  --color-background: var(--color-ivory);
+  --color-background-dark: var(--color-obsidian);
+
+  --color-surface: #ffffff;
+  --color-surface-dark: var(--color-charcoal);
+
+  --color-text-primary: var(--color-obsidian);
+  --color-text-secondary: #62665f;
+  --color-text-inverse: var(--color-ivory);
+
+  --color-border: #deddd5;
+  --color-border-dark: #3b403a;
+
+  --color-accent: var(--color-electric-lime);
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-editorial: "Instrument Serif", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.75rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.05;
+  --line-height-heading: 1.15;
+  --line-height-body: 1.65;
+
+  /* ========================================
+     SPACING
+  ======================================== */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ========================================
+     LAYOUT
+  ======================================== */
+
+  --container-sm: 40rem;
+  --container-md: 56rem;
+  --container-lg: 72rem;
+  --container-xl: 84rem;
+  --container-wide: 96rem;
+
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+
+  /* ========================================
+     BORDER RADIUS
+  ======================================== */
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* ========================================
+     SHADOWS
+  ======================================== */
+
+  --shadow-soft: 0 4px 20px rgb(17 19 17 / 5%);
+  --shadow-medium: 0 12px 40px rgb(17 19 17 / 8%);
+  --shadow-strong: 0 24px 70px rgb(17 19 17 / 14%);
+
+  /* ========================================
+     TRANSITIONS
+  ======================================== */
+
+  --transition-fast: 180ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ========================================
+     Z-INDEX
+  ======================================== */
+
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ========================================
+     ACCESSIBILITY
+  ======================================== */
+
+  --focus-ring: 0 0 0 3px rgb(197 243 106 / 55%);
+
+  /* ========================================
+     RESPONSIVE BREAKPOINT REFERENCES
+     Use these values in media queries.
+  ======================================== */
+
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+    --transition-slow: 0ms;
+  }
+}

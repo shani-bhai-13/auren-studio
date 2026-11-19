@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# After deployment, generate a sitemap with SITE_URL=https://your-domain.example npm run sitemap
+# Then add: Sitemap: https://your-domain.example/sitemap.xml

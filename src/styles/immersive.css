@@ -1,0 +1,109 @@
+/* ========================================
+   IMMERSIVE LAYER — brand mark + 3D hero
+   (kept separate from App.css so it is easy to review/revert)
+======================================== */
+
+/* Brand symbol replaces the old lime square */
+.brand-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  background: none;
+  transition: transform var(--transition-normal) var(--ease-expressive);
+}
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
+
+/* Hero: full-bleed stage behind the copy */
+.hero--immersive {
+  isolation: isolate;
+  min-height: min(860px, calc(100svh - 92px));
+  display: flex;
+  align-items: center;
+}
+.hero--immersive::before { z-index: 0; }
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-scene {
+  position: absolute;
+  top: 50%;
+  right: max(-6vw, -4rem);
+  width: min(78vw, 980px);
+  height: min(78vw, 980px);
+  max-height: 125%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-expressive);
+}
+.hero-scene.is-ready { opacity: 1; }
+
+.hero-stage .hero-photo-orb {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+.hero-stage-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 45% 55% at 72% 50%, rgb(31 168 106 / 16%), transparent 70%),
+    linear-gradient(90deg, var(--color-obsidian) 0%, rgb(17 19 17 / 55%) 38%, transparent 62%);
+}
+
+.hero--immersive .hero-content { max-width: 720px; }
+.hero--immersive .hero-bottom { flex-direction: column; align-items: flex-start; gap: 2rem; }
+
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem; }
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-electric-lime);
+  color: var(--color-obsidian);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 0 0 0 rgb(197 243 106 / 0%);
+  transition: transform var(--transition-normal) var(--ease-expressive), box-shadow var(--transition-normal);
+}
+.hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgb(197 243 106 / 28%); }
+.hero-cta span { transition: transform var(--transition-normal) var(--ease-expressive); }
+.hero-cta:hover span { transform: translate(3px, -3px); }
+
+.hero-meta {
+  position: absolute;
+  top: 1.75rem;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted-stone);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+}
+
+.hero--immersive .hero-footer { z-index: 1; }
+
+@media (max-width: 900px) {
+  .hero-scene { right: 50%; transform: translate(50%, -50%); top: 38%; width: 120vw; height: 120vw; max-height: none; }
+  .hero-stage-glow { background: linear-gradient(180deg, rgb(17 19 17 / 10%) 0%, rgb(17 19 17 / 80%) 62%, var(--color-obsidian) 100%); }
+  .hero--immersive { align-items: flex-end; min-height: calc(100svh - 76px); padding-bottom: 6rem; }
+  .hero-meta span:last-child { display: none; }
+  .hero-cta { min-height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene { transition: none; }
+  .hero-cta, .brand-mark { transition: none; }
+}

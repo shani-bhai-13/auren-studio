@@ -1,0 +1,45 @@
+{
+  "name": "auren-studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "server": "node server/src/index.js",
+    "server:dev": "node --watch server/src/index.js",
+    "db:migrate": "node server/scripts/migrate.js",
+    "server:check": "node --check server/src/index.js && node --check server/src/routes.js && node --check server/src/auth.js && node --check server/src/config.js && node --check server/src/config-validation.js && node --check server/src/database.js && node --check server/src/middleware.js && node --check server/src/security.js && node --check server/src/authorization.js && node --check server/scripts/migrate.js && node --check server/scripts/backup.js && node --check server/scripts/restore.js",
+    "db:backup": "node server/scripts/backup.js",
+    "db:restore": "node server/scripts/restore.js",
+    "test": "node --test server/test/*.test.js test/*.test.js",
+    "sitemap": "node scripts/generate-sitemap.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  }
+}
